@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" class="fixed">
     <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href='http://fonts.googleapis.com/css?family=Roboto:400,300,700' rel='stylesheet' type='text/css'>
         <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
         <link rel="stylesheet" href="erp/assets/bootstrap/css/bootstrap.min.css" />
@@ -30,58 +31,12 @@
             padding: 15px;
         }
 
-        .chart-container{
-            position: relative; max-width: 100%; height:350px; background: #fff;
-        }
-
-        .highcharts-figure,
-        .highcharts-data-table table {
-        min-width: 65%;
-        max-width: 100%;
-        }
-
-        .highcharts-data-table table {
-        font-family: Verdana, sans-serif;
-        border-collapse: collapse;
-        border: 1px solid #ebebeb;
-        margin: 10px auto;
-        text-align: center;
-        width: 100%;
-        max-width: 500px;
-        }
-
-        .highcharts-data-table caption {
-        padding: 1em 0;
-        font-size: 1.2em;
-        color: #555;
-        }
-
-        .highcharts-data-table th {
-        font-weight: 600;
-        padding: 0.5em;
-        }
-
-        .highcharts-data-table td,
-        .highcharts-data-table th,
-        .highcharts-data-table caption {
-        padding: 0.5em;
-        }
-
-        .highcharts-data-table thead tr,
-        .highcharts-data-table tr:nth-child(even) {
-        background: #f8f8f8;
-        }
-
-        .highcharts-data-table tr:hover {
-        background: #f1f7ff;
-        }
-
         blink {
         -webkit-animation: 2s linear infinite kedip; /* for Safari 4.0 - 8.0 */
         animation: 2s linear infinite kedip;
         }
         /* for Safari 4.0 - 8.0 */
-        @-webkit-keyframes kedip { 
+        @-webkit-keyframes kedip {
         0% {
             visibility: hidden;
         }
@@ -111,7 +66,7 @@
         /* Animation */
         @keyframes Gradient{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
         #flippy_menu{text-align:center;margin:auto;display:inline}#flippy_menu button{border-color:rgba(0,0,0,0.0);background:#fff;background-image:linear-gradient(to right,#0b5394 0%,#333333 51%,#0b5394 100%);background-size:200% auto;color:#fff;display:block;width:80%;padding:15px;font-weight:700;font-size:14px;text-align:center;text-transform:uppercase;letter-spacing:0.5px;margin:10px auto;border-radius:10px;box-shadow:0 2px 3px rgba(0,0,0,0.06),0 2px 3px rgba(0,0,0,0.1);transition:all .3s}#flippy_menu button:hover,#flippy_menu button:focus{background-position: right center;outline:none;opacity:1;color:#fff}#flippanel{display:none;padding:10px 0;text-align:left;background:#fff;margin:10px 0 0 0}#flippanel img{background:#f5f5f5;margin:10px auto}
-    
+
         button {
 			border: none;
 			border-radius: 5px;
@@ -124,9 +79,65 @@
 			box-shadow: 0 0 4px #999;
 			outline: none;
 		}
+
+        /* HIGHCHARTS DESKTOP */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 350px;
+            background: #fff;
+            box-sizing: border-box;
+        }
+
+        .highcharts-figure {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            margin: 0 auto 20px auto;
+            box-sizing: border-box;
+        }
+
+        /* HIGHCHARTS MOBILE */
+        @media screen and (max-width: 767px) {
+
+            .highcharts-figure {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                margin: 0 0 15px 0;
+                padding: 0;
+                overflow: hidden;
+            }
+
+            #container,
+            #container_laba_rugi {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                height: 300px !important;
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+
+            #container .highcharts-container,
+            #container_laba_rugi .highcharts-container {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            #container svg,
+            #container_laba_rugi svg {
+                max-width: 100% !important;
+            }
+
+            .col-sm-12 {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
     </style>
     <body onload = "JavaScript:AutoRefresh(360000);">
-    <body>
         <div class="wrap-dashboard">
             <?php echo $this->Templates->PageHeader();?>
             <div class="page-body">
@@ -147,7 +158,7 @@
                             ->from('pmm_purchase_order ppo')
                             ->where("ppo.status = 'WAITING'")
                             ->get()->row_array();
-                            
+
                             $query = $query1['id'] + $query2['id'];
                             ?>
                                 <center><b><a target="_blank" href="<?= base_url("pmm/reports/detail_notification/") ?>"><i class="fa-solid fa-clipboard-check"></i> VERIFIKASI PEMBELIAN (<blink><?php echo number_format($query,0,',','.');?></blink>)</a><b></center>
@@ -163,7 +174,7 @@
                             ->from('pmm_request_materials req')
                             ->where("req.status = 'WAITING'")
                             ->get()->row_array();
-                            
+
                             $query = $query['id'];
                             ?>
                                 <center><b><a target="_blank" href="<?= base_url("pmm/reports/detail_notification_2/") ?>"><i class="fa-solid fa-clipboard-check"></i> BUTUH PERSETUJUAN KA. PLANT (<blink><?php echo number_format($query,0,',','.');?></blink>)</a><b></center>
@@ -178,7 +189,7 @@
                             ->from('perubahan_sistem')
                             ->where("status = 'UNPUBLISH'")
                             ->get()->row_array();
-                            
+
                             $query = $query['id'];
                             ?>
                                 <center><a target="_blank" href="<?= base_url("pmm/reports/detail_notification_3/") ?>"><i class="fa-solid fa-clipboard-check"></i> BUTUH PERSETUJUAN TI & SISTEM (<blink><?php echo number_format($query,0,',','.');?></blink>)</a></center>
@@ -186,14 +197,14 @@
                             }
                             ?>
                         </figure>
-                    </div>--> 
+                    </div>-->
                     <div id="flippy">
                         <button title="Click to show/hide content" type="button" onclick="if(document.getElementById('spoiler') .style.display=='none') {document.getElementById('spoiler') .style.display=''}else{document.getElementById('spoiler') .style.display='none'}"><i class="fa-regular fa-hand-point-right"></i> GRAFIK</button>
                     </div>
-                    <!--<div id="spoiler" style="display:block">-->
-                    <div id="spoiler" style="display:none">
+                    <!--<div id="spoiler" style="display:none">-->
+                    <div id="spoiler" style="display:block">
                         <?php include_once("script_dashboard.php"); ?>
-                        <div class="row animated fadeInUp">
+                        <div class="row">
                             <table width="100%" border="0" cellpadding="100px">
                                 <tr>
                                     <th width="50%" class="text-center">
@@ -230,7 +241,7 @@
                                         ->order_by('kategori_transaksi','asc')
                                         ->get()->result_array();
                                         ?>
-                                        <div class="col-sm-12" style="background:rgb(242, 242, 242, 0.8); border-radius:5px;">
+                                        <div class="col-sm-12" style="background:rgb(242, 242, 242, 0.5); border-radius:10px;">
                                             <br />
                                             <center>LAST TRANSACTIONS</center>
                                             <br />
@@ -269,9 +280,9 @@
                                                         <th>Dibuat Oleh</th>
                                                         <th>Jenis Transaksi</th>
                                                         <th>Tanggal Transaksi</th>
-                                                        <th>Nomor Transaksi</th> 
+                                                        <th>Nomor Transaksi</th>
                                                         <th>Debit</th>
-                                                        <th>Kredit</th>                                               
+                                                        <th>Kredit</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -297,7 +308,7 @@
                     <div id="flippy_menu">
                         <button title="Click to show/hide content" type="button" onclick="if(document.getElementById('spoiler_menu') .style.display=='none') {document.getElementById('spoiler_menu') .style.display=''}else{document.getElementById('spoiler_menu') .style.display='none'}"><i class="fa-regular fa-hand-point-right"></i> MENU</button>
                     </div>
-                    <div id="spoiler_menu" style="display:block">        
+                    <div id="spoiler_menu" style="display:block">
                         <div class="process">
                             <table width="100%" style="margin-top:100px;">
                                 <tr>
@@ -405,7 +416,7 @@
                                             </li>
                                         </ul>
                                     </th>
-                                    
+
                                     <th width="25%" class="text-center">
                                         <ul class="row text-center list-inline  wowload bounceInUp collapse" id="master">
                                             <li class="text-center" style="background: linear-gradient(110deg, #ad3232 20%, #ad3232 20%, #990000 80%);">
@@ -519,7 +530,6 @@
         <script src="<?php echo base_url();?>assets/back/theme/vendor/number_format.js"></script>
         <script src="<?php echo base_url();?>assets/back/theme/vendor/daterangepicker/daterangepicker.js"></script>
         <link rel="stylesheet" type="text/css" href="<?php echo base_url();?>assets/back/theme/vendor/daterangepicker/daterangepicker.css">
-        <script type="text/javascript" src="<?php echo base_url();?>assets/back/theme/vendor/chart-js/chart.min.js"></script>
 
         <script src="https://code.highcharts.com/highcharts.js"></script>
         <script src="https://code.highcharts.com/modules/series-label.js"></script>
@@ -535,13 +545,15 @@
                         chart: {
                             renderTo: 'container',
                             type: 'column',
+                            reflow: true,
+                            height: 300,
                             marginRight: 130,
                             marginBottom: 75,
                             backgroundColor: {
                                 linearGradient: [0, 0, 700, 500],
                                 stops: [
-                                    [0, 'rgb(105, 105, 105, 0.8)'],
-                                    [1, 'rgb(105, 105, 105, 0.8)']
+                                    [0, 'rgba(105, 105, 105, 0.8)'],
+                                    [1, 'rgba(105, 105, 105, 0.1)']
                                 ]
                             },
                         },
@@ -588,7 +600,7 @@
                                     fontSize: '10px',
                                     fontFamily: 'helvetica'
                                 },
-                                text: 'Presentase'           
+                                text: 'Presentase'
                             },
                             plotLines: [{
                                 value: 0,
@@ -609,14 +621,14 @@
                             tickInterval:500,
                         },
                         tooltip: {
-                        //fungsi tooltip, ini opsional, kegunaan dari fungsi ini 
+                        //fungsi tooltip, ini opsional, kegunaan dari fungsi ini
                         //akan menampikan data di titik tertentu di grafik saat mouseover
                             formatter: function() {
-                                    return '<b>'+ this.series.name +'</b><br/>'+ 
+                                    return '<b>'+ this.series.name +'</b><br/>'+
                                     ''+ 'Volume' +': '+ this.y + ' (M3)<br/>';
                                     //''+ 'Vol' +': '+ this.x + '';
 
-                                    //'<b>'+ 'Presentase' +': '+ this.y +'%'</b><br/>'+ 
+                                    //'<b>'+ 'Presentase' +': '+ this.y +'%'</b><br/>'+
                                     //'<b>'+ 'Penjualan' +': '+ this.y +'</b><br/>';
                             }
                         },
@@ -642,10 +654,10 @@
                                 }
                             }
                         },
-                
-                        series: [{  
-                            name: 'Rencana',  
-                            
+
+                        series: [{
+                            name: 'Rencana',
+
                             data: [<?php echo json_encode($rencana_produksi_februari25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_maret25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_april25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_mei25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_juni25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_juli25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_agustus25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_september25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_oktober25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_november25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_desember25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_januari26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_februari26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_maret26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_april26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_mei26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_juni26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_juli26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_agustus26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_september26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_oktober26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_november26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($rencana_produksi_desember26, JSON_NUMERIC_CHECK); ?>],
 
                             color: '#000000',
@@ -653,9 +665,9 @@
                             fontSize: '10px',
                             fontFamily: 'helvetica'
                         },
-                        {  
-                            name: 'Realisasi',  
-                            
+                        {
+                            name: 'Realisasi',
+
                             data: [<?php echo json_encode($realisasi_produksi_februari25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_maret25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_april25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_mei25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_juni25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_juli25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_agustus25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_september25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_oktober25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_november25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_desember25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_januari26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_februari26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_maret26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_april26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_mei26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_juni26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_juli26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_agustus26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_september26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_oktober26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_november26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($realisasi_produksi_desember26, JSON_NUMERIC_CHECK); ?>],
 
                             color: '#FF0000',
@@ -672,7 +684,7 @@
                         ]
                     });
                 });
-                
+
             });
         </script>
 
@@ -701,14 +713,15 @@
                         chart: {
                             renderTo: 'container_laba_rugi',
                             type: 'column',
+                            reflow: true,
+                            height: 300,
                             marginRight: 130,
                             marginBottom: 75,
                             backgroundColor: {
-                                //linearGradient: [500, 0, 0, 700],
                                 linearGradient: [0, 0, 700, 500],
                                 stops: [
-                                    [0, 'rgb(105, 105, 105, 0.8)'],
-                                    [1, 'rgb(105, 105, 105, 0.8)']
+                                    [0, 'rgba(105, 105, 105, 0.8)'],
+                                    [1, 'rgba(105, 105, 105, 0.1)']
                                 ]
                             },
                         },
@@ -720,7 +733,7 @@
                                 fontFamily: 'helvetica'
                             },
                             text: 'LABA RUGI',
-                            x: -20 //center            
+                            x: -20 //center
                         },
                         subtitle: {
                             style: {
@@ -755,7 +768,7 @@
                                     fontSize: '10px',
                                     fontFamily: 'helvetica'
                                 },
-                                text: 'Presentase'           
+                                text: 'Presentase'
                             },
                             plotLines: [{
                                 value: 0,
@@ -775,15 +788,15 @@
                             max: 120,
                             tickInterval: 20,
                         },
-                        tooltip: { 
-                        //fungsi tooltip, ini opsional, kegunaan dari fungsi ini 
+                        tooltip: {
+                        //fungsi tooltip, ini opsional, kegunaan dari fungsi ini
                         //akan menampikan data di titik tertentu di grafik saat mouseover
                             formatter: function() {
-                                    return '<b>'+ this.series.name +'</b><br/>'+ 
+                                    return '<b>'+ this.series.name +'</b><br/>'+
                                     ''+ 'Presentase' +': '+ this.y + '%<br/>';
                                     //''+ 'Vol' +': '+ this.x + '';
 
-                                    //'<b>'+ 'Presentase' +': '+ this.y +'%'</b><br/>'+ 
+                                    //'<b>'+ 'Presentase' +': '+ this.y +'%'</b><br/>'+
                                     //'<b>'+ 'Penjualan' +': '+ this.y +'</b><br/>';
                             }
                         },
@@ -809,16 +822,16 @@
                                 }
                             }
                         },
-                
-                        series: [{  
-                            name: 'L/R (RAP) %',  
+
+                        series: [{
+                            name: 'L/R (RAP) %',
                             data: [<?php echo json_encode($persentase_rak_februari25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_maret25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_april25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_mei25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_juni25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_juli25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_agustus25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_september25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_oktober25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_november25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_desember25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_januari26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_februari26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_maret26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_april26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_mei26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_juni26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_juli26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_agustus26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_september26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_oktober26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_november26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_rak_desember26, JSON_NUMERIC_CHECK); ?>],
                             color: '#000000',
                             fontWeight: 'bold',
                             fontSize: '10px',
                             fontFamily: 'helvetica'
                         },
-                        {  
+                        {
                             name: 'L/R (Realisasi)%',
                             data: [<?php echo json_encode($persentase_laba_rugi_februari25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_maret25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_april25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_mei25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_juni25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_juli25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_agustus25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_september25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_oktober25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_november25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_desember25, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_januari26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_februari26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_maret26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_april26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_mei26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_juni26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_juli26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_agustus26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_september26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_oktober26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_november26, JSON_NUMERIC_CHECK); ?>,<?php echo json_encode($persentase_laba_rugi_desember26, JSON_NUMERIC_CHECK); ?>],
                             color: '#FF0000',
@@ -827,7 +840,7 @@
                             fontFamily: 'helvetica',
 
                             zones: [{
-                                
+
                             }, {
                                 dashStyle: 'dot'
                             }]
@@ -835,7 +848,7 @@
                         ]
                     });
                 });
-                
+
             });
 
             $('.dtpicker').daterangepicker({

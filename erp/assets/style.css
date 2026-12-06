@@ -191,37 +191,39 @@ p {
 	padding-right: 4em;
 }
 
-.process ul li {
+/* Dashboard menu - scoped only to #spoiler_menu */
+#spoiler_menu .process ul li {
 	width: 7em;
 	height: 7em;
-	/* border: 1px solid #e69500; */
-	padding: 0px;
-	border-radius: 20%;
+	padding: 0;
+	border-radius: 18px;
 	margin: 0 1.25em;
 	line-height: 10em;
-	color: #e69500;
-	/* background-color: #f5f5f5; */
-
-	/* background: url(../images/logo-only.png) center fixed; */
-	/* box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0); */
-	background: linear-gradient(110deg, #fdcd3b 20%, #fdcd3b 40%, #e69500 80%);
-	/* box-shadow: 2px 1px 1px 1px rgba(0.53, 0.53, 0.53, 0.53); */
+	color: #fff;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
+	transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
 }
 
-.process ul li span {
+#spoiler_menu .process ul li span {
 	line-height: 1em;
 	display: inline-block;
-	font-weight: 300;
+	font-weight: 500;
+	color: #fffdd0;
 }
 
-.process ul li span i {
-	font-size: 2.5em;
-	margin-bottom: 0.2em;
+#spoiler_menu .process ul li span i {
+	font-size: 1.8em;
+	margin-bottom: 0.3em;
+	transition: transform 0.35s ease;
 }
 
-.process ul li span b {
+#spoiler_menu .process ul li span b {
 	display: block;
 	font-size: 10px;
+	letter-spacing: 0.5px;
 }
 
 /*testimonials*/
@@ -531,4 +533,115 @@ p {
 		margin-top: 2em;
 		padding-bottom: 2em;
 	}
+}
+
+/* =========================================================
+   DASHBOARD MENU - MODERN GRADIENT COLORS & ANIMATIONS
+   Added without changing the existing page-wide theme.
+========================================================= */
+
+/* Consistent dashboard card layout */
+#spoiler_menu .process ul li {
+    border-radius: 16px;
+    vertical-align: middle;
+}
+
+/* Category colors */
+#spoiler_menu th[data-target="#produksi"] li,
+#spoiler_menu #produksi li {
+    background: linear-gradient(135deg, #3498db 0%, #154360 100%) !important;
+}
+
+#spoiler_menu th[data-target="#keuangan"] li,
+#spoiler_menu #keuangan li {
+    background: linear-gradient(135deg, #f0ad4e 0%, #9c5700 100%) !important;
+}
+
+#spoiler_menu th[data-target="#laporan"] li,
+#spoiler_menu #laporan li {
+    background: linear-gradient(135deg, #58b368 0%, #145a32 100%) !important;
+}
+
+#spoiler_menu th[data-target="#master"] li,
+#spoiler_menu #master li {
+    background: linear-gradient(135deg, #e05252 0%, #7b1010 100%) !important;
+}
+
+#spoiler_menu th[data-target="#settings"] li,
+#spoiler_menu th[data-target="#kunci"] li,
+#spoiler_menu #settings li,
+#spoiler_menu #kunci li {
+    background: linear-gradient(135deg, #707b86 0%, #252b33 100%) !important;
+}
+
+/* Hover and press effects */
+#spoiler_menu .process ul li:hover {
+    transform: translateY(-7px) scale(1.04);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.30);
+    filter: brightness(1.12);
+}
+
+#spoiler_menu .process ul li:hover span i {
+    transform: scale(1.18) rotate(-8deg);
+}
+
+#spoiler_menu .process ul li:active {
+    transform: scale(0.95);
+}
+
+#spoiler_menu .process ul li a {
+    display: block;
+    color: #fffdd0;
+    text-decoration: none;
+}
+
+
+
+/* Category header hover */
+#spoiler_menu th[data-target] li {
+    transition: transform 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease;
+}
+
+#spoiler_menu th[data-target]:hover li {
+    transform: translateY(-5px);
+    filter: brightness(1.12);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* Responsive dashboard cards - placed after existing media queries */
+@media (max-width: 1200px) {
+    #spoiler_menu .process ul li {
+        margin-left: 0.5em;
+        margin-right: 0.5em;
+    }
+}
+
+@media (max-width: 900px) {
+    #spoiler_menu .process ul li {
+        width: 9em;
+        height: 8em;
+    }
+}
+
+@media (max-width: 767px) {
+    #spoiler_menu .process ul li {
+        width: 6.5em;
+        height: 6.5em;
+        margin: 5px;
+        border-radius: 14px;
+    }
+
+    #spoiler_menu .process ul li span i {
+        font-size: 2.2em;
+    }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    #spoiler_menu *,
+    #spoiler_menu *::before,
+    #spoiler_menu *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
